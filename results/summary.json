@@ -1,0 +1,108 @@
+{
+  "base_count": 27,
+  "task_count": 93,
+  "model_count": 51,
+  "excluded_models": [],
+  "budgets": {
+    "1": {
+      "global": {
+        "macro_excess": 0.08111823405449066,
+        "task_mean_excess": 0.11027948153208729
+      },
+      "omega_nearest": {
+        "macro_excess": 0.09136366002819256,
+        "task_mean_excess": 0.11601785326756786
+      },
+      "paper_family": {
+        "macro_excess": 0.09533445139490422,
+        "task_mean_excess": 0.12448119598507716
+      },
+      "alphabetical": {
+        "macro_excess": 0.13768004974992204,
+        "task_mean_excess": 0.17647706945487213
+      },
+      "random_expected": {
+        "macro_excess": 0.13710219247702507,
+        "task_mean_excess": 0.17627904229251642
+      }
+    },
+    "3": {
+      "global": {
+        "macro_excess": 0.07936280212167587,
+        "task_mean_excess": 0.10843441610102235
+      },
+      "omega_nearest": {
+        "macro_excess": 0.06810306261375589,
+        "task_mean_excess": 0.08312434438675848
+      },
+      "paper_family": {
+        "macro_excess": 0.06236659985398225,
+        "task_mean_excess": 0.08592847329847576
+      },
+      "alphabetical": {
+        "macro_excess": 0.09305191923845821,
+        "task_mean_excess": 0.12847276837960334
+      },
+      "random_expected": {
+        "macro_excess": 0.08740877728799187,
+        "task_mean_excess": 0.11795658315707455
+      }
+    },
+    "5": {
+      "global": {
+        "macro_excess": 0.07873091662267681,
+        "task_mean_excess": 0.10781860493765204
+      },
+      "omega_nearest": {
+        "macro_excess": 0.06433463913154312,
+        "task_mean_excess": 0.07952078652580155
+      },
+      "paper_family": {
+        "macro_excess": 0.05604803969141884,
+        "task_mean_excess": 0.0808522744746886
+      },
+      "alphabetical": {
+        "macro_excess": 0.0695023601555658,
+        "task_mean_excess": 0.10052545655164632
+      },
+      "random_expected": {
+        "macro_excess": 0.06987751354112985,
+        "task_mean_excess": 0.09625147779656258
+      }
+    },
+    "10": {
+      "global": {
+        "macro_excess": 0.05309678791561803,
+        "task_mean_excess": 0.06306757709774116
+      },
+      "omega_nearest": {
+        "macro_excess": 0.0552872083632092,
+        "task_mean_excess": 0.06826442109027736
+      },
+      "paper_family": {
+        "macro_excess": 0.03823598492022546,
+        "task_mean_excess": 0.04790596581706296
+      },
+      "alphabetical": {
+        "macro_excess": 0.043606173165797374,
+        "task_mean_excess": 0.05722954306253466
+      },
+      "random_expected": {
+        "macro_excess": 0.04875534357263785,
+        "task_mean_excess": 0.06749887349893374
+      }
+    }
+  },
+  "primary": {
+    "comparison": "omega_nearest minus global; lower is better",
+    "budget": 3,
+    "macro_difference": -0.011259739507919994,
+    "paired_base_bootstrap_95": [
+      -0.03207656553000482,
+      -7.785701692093626e-05
+    ],
+    "wins": 6,
+    "ties": 19,
+    "losses": 2
+  }
+}
