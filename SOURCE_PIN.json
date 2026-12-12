@@ -1,0 +1,10 @@
+{
+  "repo": "https://github.com/nesl/Spectral-Predictability-TS",
+  "commit": "36515169f0e3db56f701f9530c9f236dfed9380f",
+  "inputs": {
+    "data/metrics_summary_wide_cleaned.csv": "f7820a30f94219b1ff840914bea6b0278c4e66caef00ccf8f7f277ddc3609291",
+    "data/model_types.json": "402fe92a87418116c3c801752461268f6217911bc19e2703f6c88bf0716c0902",
+    "data/merged_gift_results_cleaned.csv": "77eb0b17da1e7b2433d983c5628e22425fb97b988186fca9285c24fcc7b0f16f"
+  },
+  "license": "Complete rootApache2+NESLBSD3 notices retained. No subtree source executed."
+}

@@ -1,0 +1,50 @@
+{
+  "source_commit": "36515169f0e3db56f701f9530c9f236dfed9380f",
+  "metric_rows": 56,
+  "result_rows": 4947,
+  "models": 51,
+  "tasks": 97,
+  "matched_bases": [
+    "bitbrains_fast_storage",
+    "bitbrains_rnd",
+    "bizitobs_application",
+    "bizitobs_l2c",
+    "bizitobs_service",
+    "car_parts",
+    "covid_deaths",
+    "electricity",
+    "ett1",
+    "ett2",
+    "hierarchical_sales",
+    "hospital",
+    "jena_weather",
+    "loop_seattle",
+    "m4_daily",
+    "m4_hourly",
+    "m4_monthly",
+    "m4_quarterly",
+    "m4_weekly",
+    "m4_yearly",
+    "m_dense",
+    "restaurant",
+    "saugeen",
+    "solar",
+    "sz_taxi",
+    "temperature_rain",
+    "us_births"
+  ],
+  "metric_only_bases": [
+    "10t",
+    "d"
+  ],
+  "results_only_bases": [
+    "kdd_cup_2018"
+  ],
+  "nonfinite_omega_rows": 5,
+  "duplicate_result_keys": 0,
+  "outcome_scoring_performed": false,
+  "preflight_corrections": [
+    "First attempt used session-relative path from project cwd; no files written.",
+    "Second attempt encountered blank Omega; finite check now treats blank as missing. No outcome scored."
+  ]
+}

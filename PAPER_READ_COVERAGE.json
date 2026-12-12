@@ -1,0 +1,34 @@
+{
+  "paper": "Spectral Predictability as a Fast Reliability Indicator for Time Series Forecasting Model Selection",
+  "source": "https://arxiv.org/abs/2511.08884v1",
+  "pdf_sha256": "94fef1991a6fe8bf016ea014e05081ca8bb530612094adcf8ecd70d2d07e8aef",
+  "pages": 14,
+  "physical_extracted_lines": 805,
+  "text_read_to_eof": true,
+  "read_ranges": [
+    [
+      1,
+      250
+    ],
+    [
+      251,
+      520
+    ],
+    [
+      521,
+      805
+    ]
+  ],
+  "coverage": "Main1\u201310,AppendixA.1\u2013A.5/B,allreferences/figures1\u20137captions/tables1\u20137/equations",
+  "visual_check": "Renderedpage8relativegainchartsFig6/7 andmodel-selectionthresholdschecked",
+  "limits": [
+    "Paper metric is a first-pass filter, not replacement for validation.",
+    "Full-dataset/truncated4096step Omega used for GIFT-Eval; per-input-window in controlled experiments.",
+    "Model family recommendation is observational; no held-out selection policy evaluated yet here.",
+    "HighOmegaoutlierstatisticalwins,stationarity/exogenous/short-serieslimits explicit."
+  ],
+  "source_commit": "36515169f0e3db56f701f9530c9f236dfed9380f",
+  "source_acquisition": "Selected README/AUTHORS/LICENSE acquired and read; remaining selected scripts/tables exec88925 confirmed live at last poll",
+  "study_state": "not registered; no scoring/execution yet",
+  "license_review": "Root LICENSE contains both Apache2 terms and explicit2025UCLA NESL BSD3 terms; retain complete file, inspect subtree headers"
+}

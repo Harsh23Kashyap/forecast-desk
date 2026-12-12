@@ -1,0 +1,52 @@
+{
+  "commit": "36515169f0e3db56f701f9530c9f236dfed9380f",
+  "tree_entries": 1453,
+  "tree_truncated": false,
+  "read_to_eof": {
+    "README.md": true,
+    "LICENSE": true,
+    "AUTHORS": true,
+    "gift_eval/compute_metrics_fast.py": [
+      [
+        1,
+        240
+      ],
+      [
+        241,
+        570
+      ]
+    ],
+    "gift_eval/merge_gift_results.py": [
+      [
+        1,
+        66
+      ]
+    ],
+    "gift_eval/visualize_modeltype_effects.py": [
+      [
+        1,
+        240
+      ],
+      [
+        241,
+        520
+      ],
+      [
+        521,
+        800
+      ],
+      [
+        801,
+        1045
+      ]
+    ]
+  },
+  "scope": "Selected-path review, not1453-entry exhaustive read. No upstream execution.",
+  "observations": [
+    "Actual rootLICENSE includes Apache2 and NESLBSD3; keep both.",
+    "compute_metrics_fast current defaults100000points/downsample1 differ from docstring4096/downsample2 and paper truncation4096. Invocation producing cached metrics not yet verified.",
+    "Current FFT code demeans, computes unwindowed rFFT retaining DCbin; printed paper specifies Hann andDCexclusion. Do not treat cachedOmega as proven literalpaper estimator.",
+    "Plot script joins at base-dataset level by default and averages results bymodeltype, not selecting individualmodels under heldout evaluation.",
+    "Tableprovenance/coverage/modeltaxonomy/duplicates need inspect before frozen policy study."
+  ]
+}
