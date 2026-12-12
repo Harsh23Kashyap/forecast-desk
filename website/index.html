@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A held-out forecasting shortlist study: inspect the trade-off between model count and retained saved error."
+    />
+    <title>Forecast Desk · A shortlist worth checking</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to the budget desk</a>
+    <header>
+      <a href="#" class="brand"
+        >Forecast Desk <span>/ 27 held-out datasets</span></a
+      ><a href="https://github.com/Harsh23Kashyap/forecast-desk"
+        >Code & records ↗</a
+      >
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">After the correlation, a decision.</p>
+          <h1>Check fewer models.<br />What do you miss?</h1>
+          <p class="lede">
+            A spectral score can narrow a forecasting search. I tested whether
+            nearby datasets help build a better shortlist.
+          </p>
+          <a class="cta" href="#desk">Open the budget desk ↓</a>
+        </div>
+        <div class="finding">
+          <p class="eyebrow">Three-model budget · lower is better</p>
+          <div class="comparison">
+            <span>Global ranking</span><strong>0.07936</strong
+            ><span>Spectral neighbours · candidate</span><strong>0.06810</strong
+            ><span>Paper-inspired family rule</span><strong>0.06237</strong>
+          </div>
+          <p>
+            The candidate beats global ranking on average. The paper-inspired
+            rule does better still.
+          </p>
+          <p class="small">
+            Excess saved sMAPE, averaged over datasets. This measures shortlist
+            opportunity, not a validated deployment winner.
+          </p>
+        </div>
+      </section>
+      <section id="desk" tabindex="-1">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">01 / Validation-budget desk</p>
+            <h2>Keep the alternatives in view.</h2>
+          </div>
+          <p>
+            27 dataset folds · 93 tasks · 51 models<br />No models trained or
+            run here.
+          </p>
+        </div>
+        <p id="status" role="status">Loading and verifying saved evidence…</p>
+        <button id="retry" hidden>Retry loading evidence</button>
+        <div id="work" hidden>
+          <div class="controls">
+            <label>Held-out dataset<select id="dataset"></select></label>
+            <fieldset>
+              <legend>Models in the shortlist</legend>
+              <div id="budgets">
+                <button type="button" data-budget="1" aria-pressed="false">
+                  1</button
+                ><button type="button" data-budget="3" aria-pressed="true">
+                  3</button
+                ><button type="button" data-budget="5" aria-pressed="false">
+                  5</button
+                ><button type="button" data-budget="10" aria-pressed="false">
+                  10
+                </button>
+              </div>
+            </fieldset>
+            <button id="sweep">Play budget sweep</button>
+          </div>
+          <p id="context" aria-live="polite"></p>
+          <div class="plots">
+            <figure>
+              <figcaption>
+                For this dataset <span>excess saved sMAPE ↓</span>
+              </figcaption>
+              <div
+                class="chart-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Policy comparison chart; scroll horizontally on small screens"
+              >
+                <svg
+                  id="bars"
+                  viewBox="0 0 640 290"
+                  role="img"
+                  aria-labelledby="barTitle barDesc"
+                >
+                  <title id="barTitle">Five shortlist policies</title>
+                  <desc id="barDesc"></desc>
+                  <g id="barPlot"></g>
+                </svg>
+              </div>
+            </figure>
+            <figure>
+              <figcaption>
+                Across all held-out datasets
+                <span>macro excess saved sMAPE ↓</span>
+              </figcaption>
+              <div
+                class="chart-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Budget frontier chart; scroll horizontally on small screens"
+              >
+                <svg
+                  id="frontier"
+                  viewBox="0 0 640 290"
+                  role="img"
+                  aria-labelledby="frontTitle frontDesc"
+                >
+                  <title id="frontTitle">Model budget and retained error</title>
+                  <desc id="frontDesc"></desc>
+                  <g id="frontPlot"></g>
+                </svg>
+              </div>
+            </figure>
+          </div>
+          <p class="small">
+            The full-pool oracle uses saved held-out outcomes as a reference. It
+            never trains a shortlist. On a narrow screen, scroll each chart
+            horizontally.
+          </p>
+          <div
+            class="policies"
+            role="group"
+            aria-label="Inspect a shortlist policy"
+          >
+            <button data-policy="global" aria-pressed="false">
+              Global ranking</button
+            ><button data-policy="omega_nearest" aria-pressed="true">
+              Spectral neighbours</button
+            ><button data-policy="paper_family" aria-pressed="false">
+              Paper-family rule</button
+            ><button data-policy="alphabetical" aria-pressed="false">
+              Alphabetical control</button
+            ><button data-policy="random_expected" aria-pressed="false">
+              Random expectation
+            </button>
+          </div>
+          <div class="selection">
+            <div>
+              <p class="eyebrow">Selected shortlist</p>
+              <h3 id="policy-title"></h3>
+              <p id="selection-note"></p>
+              <ol id="models"></ol>
+            </div>
+            <div class="measure">
+              <span>Excess saved sMAPE</span><strong id="excess"></strong>
+              <p id="comparison"></p>
+              <p class="small">
+                Best saved error within the subset. A separate validation split
+                to choose that member is unavailable.
+              </p>
+            </div>
+          </div>
+          <details>
+            <summary>Every task and saved error in this selection</summary>
+            <div
+              class="table-scroll"
+              role="region"
+              tabindex="0"
+              aria-label="Task error table"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Full-pool best</th>
+                    <th>Retained best / expectation</th>
+                    <th>Excess</th>
+                  </tr>
+                </thead>
+                <tbody id="tasks"></tbody>
+              </table>
+            </div>
+          </details>
+          <details>
+            <summary>How this fold was built</summary>
+            <p id="fold"></p>
+          </details>
+          <div class="review">
+            <div>
+              <label for="note">Review memo · stored on this device</label
+              ><textarea
+                id="note"
+                rows="3"
+                maxlength="4000"
+                placeholder="Which models would you validate next, and why?"
+              ></textarea>
+              <p id="saved" role="status"></p>
+            </div>
+            <div class="exports">
+              <button id="json">Download selected evidence · JSON</button
+              ><button id="csv">Download task errors · CSV</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="reading">
+        <p class="eyebrow">02 / What survived the test</p>
+        <h2>A useful lead.<br />A stronger simple control.</h2>
+        <details>
+          <summary>Results, including losses and other budgets</summary>
+          <p>
+            At budget 3 the spectral-neighbour candidate wins on 6 datasets,
+            ties on 19 and loses on 2 against global ranking. Its paired macro
+            difference is −0.01126; the conditional paired-base bootstrap 95%
+            interval is [−0.03208, −0.000078]. The upper bound is close to zero,
+            and fold fits share training data.
+          </p>
+          <p>
+            The paper-inspired family rule has lower average excess than the
+            candidate. The candidate loses to global at budgets 1 and 10. The
+            charts expose all five policies at all four budgets; no losses were
+            removed.
+          </p>
+        </details>
+        <details>
+          <summary>What was evaluated, and what was not</summary>
+          <p>
+            A retrospective evaluation of saved upstream benchmark records. Each
+            base dataset is held out with all its frequency and horizon tasks.
+            Global ranking learns only from other bases; the candidate uses the
+            five closest training bases in spectral score. Rankings use
+            equal-base averages of within-task model ranks. The family rule
+            restricts candidates using the paper’s printed score thresholds,
+            then ranks them using the training-only global order.
+          </p>
+          <p>
+            The endpoint is the best saved error available inside each
+            shortlist, an optimistic opportunity-retention measure. It does not
+            establish that a validation procedure could choose that winner. No
+            model was retrained, no real-time selector was tested, and no GPU,
+            latency or financial savings were measured. Budget counts models,
+            not time.
+          </p>
+        </details>
+        <details>
+          <summary>Source records, exclusions and reproduction</summary>
+          <p>
+            Based on Oliver Wang, Pengrui Quan, Kang Yang and Mani Srivastava’s
+            <a href="https://arxiv.org/abs/2511.08884"
+              >Spectral Predictability paper</a
+            >
+            and the
+            <a
+              href="https://github.com/nesl/Spectral-Predictability-TS/tree/36515169f0e3db56f701f9530c9f236dfed9380f"
+              >pinned official release</a
+            >. The full 14-page paper and selected pipeline scripts were read.
+            Source aggregate scores are used as supplied; current FFT code
+            differs from the printed taper/DC-bin definition, and the exact
+            invocation producing the cached scores was not verified.
+          </p>
+          <p>
+            Five descriptor rows have no finite score; kdd_cup_2018 has no
+            finite matched base score and is excluded. The common pool retains
+            all 51 models on the 93 matched tasks. This new analysis was frozen
+            before scoring, but the paper already studied these datasets: it is
+            not a new external benchmark.
+          </p>
+          <p>
+            <a href="https://github.com/Harsh23Kashyap/forecast-desk"
+              >Protocol, raw records, independent checker and fresh
+              reproduction</a
+            >
+            ·
+            <a href="UPSTREAM_LICENSE.txt">Retained upstream license notices</a>
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · Independent benchmark analysis</span
+      ><a href="mailto:harsh.kashyap2001@gmail.com">Contact</a
+      ><a href="https://github.com/nesl/Spectral-Predictability-TS"
+        >Original research ↗</a
+      >
+    </footer>
+  </body>
+</html>
