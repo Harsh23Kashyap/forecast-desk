@@ -1,0 +1,13 @@
+{
+  "PROTOCOL.md": "bfb0631c27c64043291b37684396e758a2f3e6410aef4e327465cc4544b62d34",
+  "SOURCE_PIN.json": "65c326177ff4bc9f7d85dc270f7a0635ff3a7efab9b78e56b7e2e408cb9715f1",
+  "requirements.txt": "d9d44ae46cc2088e11dbf0fc6b28c1aefb8b77a1377c7543fa838f6cb48f25d8",
+  "study/run.py": "93359aaf65b32118bcc2e132e7128b0d9188d1c84b380466e563708c223aa4ee",
+  "study/check.py": "d3509bc1e39c674cbda85a9311cc29b3e1bd2827aded441aa2838dd3a82b49ed",
+  "study/check_bootstrap.py": "bcf15623cc52c6ea9d508d56babbd9a5e93e6170d1c2b79b0ebccce44b3b04b0",
+  "data/metrics_summary_wide_cleaned.csv": "f7820a30f94219b1ff840914bea6b0278c4e66caef00ccf8f7f277ddc3609291",
+  "data/merged_gift_results_cleaned.csv": "77eb0b17da1e7b2433d983c5628e22425fb97b988186fca9285c24fcc7b0f16f",
+  "data/model_types.json": "402fe92a87418116c3c801752461268f6217911bc19e2703f6c88bf0716c0902",
+  "results/records.json": "5ca6215ac151740474026615710c13788ac841695ff19825c29c1eac648e336c",
+  "results/summary.json": "7a7100494d2cf05af136a663a8b193223221e4bf973a511bfefa472078cd45d0"
+}

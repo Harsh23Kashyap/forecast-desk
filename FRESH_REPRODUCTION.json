@@ -1,0 +1,10 @@
+{
+  "records.json": {
+    "fresh_byte_equal": true,
+    "sha256": "5ca6215ac151740474026615710c13788ac841695ff19825c29c1eac648e336c"
+  },
+  "summary.json": {
+    "fresh_byte_equal": true,
+    "sha256": "7a7100494d2cf05af136a663a8b193223221e4bf973a511bfefa472078cd45d0"
+  }
+}
